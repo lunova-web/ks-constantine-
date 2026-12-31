@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KS Constantine</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --gold:#d4af37; --light:#f3d98b; --dark:#8a6d1f; --bg1:#0f3d28; --bg2:#06140d; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Cormorant Garamond', serif; color: #f5efe0;
+    background: radial-gradient(circle at top, var(--bg1), var(--bg2)); min-height: 100vh;
+  }
+  nav { display:flex; justify-content:center; gap:2rem; padding:1.2rem; border-bottom:1px solid var(--dark); }
+  nav a { font-family:'Cinzel',serif; color:var(--light); text-decoration:none; letter-spacing:.1em; cursor:pointer; transition:.3s; }
+  nav a:hover, nav a.active { color:var(--gold); text-shadow:0 0 10px rgba(212,175,55,.6); }
+  .page { display:none; padding:4rem 1.5rem; max-width:900px; margin:auto; animation:fade .8s ease; }
+  .page.active { display:block; }
+  @keyframes fade { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:none;} }
+  .logo { width:110px; height:110px; margin:0 auto 1.5rem; border-radius:50%; border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif; font-size:2rem; color:var(--gold);
+    box-shadow:0 0 25px rgba(212,175,55,.45); }
+  h1 { font-family:'Cinzel',serif; text-align:center; font-size:2.6rem; color:var(--gold);
+    background:linear-gradient(90deg,var(--dark),var(--light),var(--gold),var(--dark)); background-size:300%;
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:sweep 6s linear infinite; }
+  @keyframes sweep { to { background-position:300% 0; } }
+  h2 { font-family:'Cinzel',serif; color:var(--gold); margin-bottom:1.2rem; text-align:center; }
+  p, li { line-height:1.7; font-size:1.15rem; }
+  .card { border:1px solid var(--dark); padding:1.2rem 1.5rem; margin:.8rem 0; border-radius:6px; transition:.3s; }
+  .card:hover { transform:translateX(8px); border-color:var(--gold); }
+  .row { display:flex; justify-content:space-between; gap:1rem; }
+  .price { color:var(--light); font-family:'Cinzel',serif; transition:.3s; }
+  .card:hover .price { text-shadow:0 0 10px rgba(243,217,139,.8); }
+  .locked { filter:blur(5px); pointer-events:none; user-select:none; opacity:.6; }
+  .lock-note { text-align:center; color:var(--light); font-family:'Cinzel',serif; margin:1rem 0; font-size:.9rem; }
+  .preview-bar { position:fixed; bottom:0; left:0; right:0; background:#06140d; color:var(--light);
+    text-align:center; padding:.6rem; font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.1em;
+    border-top:1px solid var(--dark); z-index:999; }
+  .reveal { opacity:0; transform:translateY(30px); transition:.8s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .reveal { opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a data-page="accueil" class="active">Accueil</a>
+  <a data-page="menu">Menu</a>
+  <a data-page="apropos">À propos</a>
+  <a data-page="contact">Contact</a>
+</nav>
+
+<section id="accueil" class="page active">
+  <div class="logo">KS</div>
+  <h1>KS Constantine</h1>
+  <p style="text-align:center; margin-top:1.5rem;" class="reveal">Restauration rapide de luxe au cœur de Constantine. Repas sur place et vente à emporter.</p>
+  <p style="text-align:center; color:var(--light);" class="reveal">★ 4.4 / 5 · 83 avis · Ouvert jusqu'à 22h30</p>
+</section>
+
+<section id="menu" class="page">
+  <h2>Notre Carte</h2>
+  <div class="reveal">
+    <h3 style="font-family:'Cinzel',serif; color:var(--light); margin:1rem 0;">Entrées</h3>
+    <div class="card row"><span>César</span><span class="price">500 DA</span></div>
+    <div class="card row"><span>Chicken Cheese (Burger M)</span><span class="price">350 DA</span></div>
+    <div class="card row"><span>Frites Simples</span><span class="price">200 DA</span></div>
+  </div>
+  <div class="locked">
+    <h3 style="font-family:'Cinzel',serif; color:var(--light); margin:1rem 0;">Burgers & Sandwiches</h3>
+    <div class="card row"><span>Américain M / L</span><span class="price">400 / 600 DA</span></div>
+    <div class="card row"><span>Burger Signature Juicy</span><span class="price">1200 DA</span></div>
+    <div class="card row"><span>Frite Poutine Le KS</span><span class="price">750 DA</span></div>
+  </div>
+  <p class="lock-note">Le reste de la carte est disponible dans la version complète.</p>
+</section>
+
+<section id="apropos" class="page">
+  <h2>À propos</h2>
+  <p class="reveal">KS Constantine, une adresse de restauration rapide raffinée au 38 Boulevard Pasteur, Constantine. Prix entre 1 et 1 000 DA par personne.</p>
+</section>
+
+<section id="contact" class="page">
+  <h2>Contact</h2>
+  <p class="reveal">📍 38 Boulevard Pasteur, Constantine</p>
+  <p class="reveal">📞 0552 46 52 72</p>
+  <p class="reveal">🕒 Ouvert jusqu'à 22h30</p>
+  <div class="locked"><p>Formulaire de réservation</p></div>
+</section>
+
+<div class="preview-bar">NOUVELLE VERSION DE PRÉSENTATION · VERSION COMPLÈTE DISPONIBLE SUR DEMANDE</div>
+
+<script>
+  const pages = document.querySelectorAll('.page');
+  const links = document.querySelectorAll('nav a');
+
+  function showPage(id) {
+    pages.forEach(p => p.classList.toggle('active', p.id === id));
+    links.forEach(a => a.classList.toggle('active', a.dataset.page === id));
+    history.replaceState(null, '', '#' + id);
+    window.scrollTo(0, 0);
+  }
+
+  links.forEach(a => a.addEventListener('click', () => showPage(a.dataset.page)));
+
+  const initial = location.hash.replace('#', '');
+  if (initial && document.getElementById(initial)) showPage(initial);
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: .15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }
+</script>
+</body>
+</html>
+
