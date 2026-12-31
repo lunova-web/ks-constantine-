@@ -3,111 +3,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KS Constantine</title>
+<title>KS Constantine · Restauration Rapide</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root { --gold:#d4af37; --light:#f3d98b; --dark:#8a6d1f; --bg1:#0f3d28; --bg2:#06140d; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Cormorant Garamond', serif; color: #f5efe0;
-    background: radial-gradient(circle at top, var(--bg1), var(--bg2)); min-height: 100vh;
-  }
-  nav { display:flex; justify-content:center; gap:2rem; padding:1.2rem; border-bottom:1px solid var(--dark); }
-  nav a { font-family:'Cinzel',serif; color:var(--light); text-decoration:none; letter-spacing:.1em; cursor:pointer; transition:.3s; }
-  nav a:hover, nav a.active { color:var(--gold); text-shadow:0 0 10px rgba(212,175,55,.6); }
-  .page { display:none; padding:4rem 1.5rem; max-width:900px; margin:auto; animation:fade .8s ease; }
-  .page.active { display:block; }
-  @keyframes fade { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:none;} }
-  .logo { width:110px; height:110px; margin:0 auto 1.5rem; border-radius:50%; border:2px solid var(--gold);
-    display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif; font-size:2rem; color:var(--gold);
-    box-shadow:0 0 25px rgba(212,175,55,.45); }
-  h1 { font-family:'Cinzel',serif; text-align:center; font-size:2.6rem; color:var(--gold);
-    background:linear-gradient(90deg,var(--dark),var(--light),var(--gold),var(--dark)); background-size:300%;
-    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:sweep 6s linear infinite; }
+  :root { --gold:#d4af37; --light:#f3d98b; --dark:#8a6d1f; --bg1:#0f3d28; --bg2:#06140d; --text:#f5efe0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Cormorant Garamond',serif; color:var(--text); background:radial-gradient(circle at top,var(--bg1),var(--bg2)); min-height:100vh; line-height:1.6; }
+
+  /* Navigation */
+  header { position:sticky; top:0; z-index:100; background:rgba(6,20,13,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--dark); }
+  .nav-inner { max-width:1100px; margin:auto; display:flex; justify-content:space-between; align-items:center; padding:.9rem 1.5rem; flex-wrap:wrap; gap:1rem; }
+  .brand { font-family:'Cinzel',serif; color:var(--gold); font-size:1.3rem; letter-spacing:.15em; text-decoration:none; }
+  nav a { font-family:'Cinzel',serif; color:var(--light); text-decoration:none; margin-left:1.5rem; font-size:.85rem; letter-spacing:.1em; transition:.3s; }
+  nav a:hover { color:var(--gold); text-shadow:0 0 10px rgba(212,175,55,.6); }
+  .btn { display:inline-block; font-family:'Cinzel',serif; padding:.7rem 1.6rem; border:1px solid var(--gold); color:var(--gold); text-decoration:none; letter-spacing:.1em; transition:.3s; background:transparent; cursor:pointer; font-size:.9rem; }
+  .btn:hover { background:var(--gold); color:var(--bg2); box-shadow:0 0 20px rgba(212,175,55,.5); }
+  .btn.solid { background:var(--gold); color:var(--bg2); }
+  .btn.solid:hover { background:var(--light); }
+
+  /* Hero */
+  .hero { text-align:center; padding:6rem 1.5rem 4rem; position:relative; }
+  .logo { width:120px; height:120px; margin:0 auto 1.5rem; border-radius:50%; border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif; font-size:2.2rem; color:var(--gold); box-shadow:0 0 30px rgba(212,175,55,.45); animation:glow 3s ease-in-out infinite; }
+  @keyframes glow { 50% { box-shadow:0 0 45px rgba(212,175,55,.8); } }
+  h1 { font-family:'Cinzel',serif; font-size:clamp(2.2rem,6vw,3.6rem); background:linear-gradient(90deg,var(--dark),var(--light),var(--gold),var(--dark)); background-size:300%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:sweep 6s linear infinite; }
   @keyframes sweep { to { background-position:300% 0; } }
-  h2 { font-family:'Cinzel',serif; color:var(--gold); margin-bottom:1.2rem; text-align:center; }
-  p, li { line-height:1.7; font-size:1.15rem; }
-  .card { border:1px solid var(--dark); padding:1.2rem 1.5rem; margin:.8rem 0; border-radius:6px; transition:.3s; }
-  .card:hover { transform:translateX(8px); border-color:var(--gold); }
-  .row { display:flex; justify-content:space-between; gap:1rem; }
-  .price { color:var(--light); font-family:'Cinzel',serif; transition:.3s; }
-  .card:hover .price { text-shadow:0 0 10px rgba(243,217,139,.8); }
-  .locked { filter:blur(5px); pointer-events:none; user-select:none; opacity:.6; }
-  .lock-note { text-align:center; color:var(--light); font-family:'Cinzel',serif; margin:1rem 0; font-size:.9rem; }
-  .preview-bar { position:fixed; bottom:0; left:0; right:0; background:#06140d; color:var(--light);
-    text-align:center; padding:.6rem; font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.1em;
-    border-top:1px solid var(--dark); z-index:999; }
+  .tagline { font-size:1.35rem; color:var(--light); margin:1rem auto 2rem; max-width:620px; }
+  .status { display:inline-block; font-family:'Cinzel',serif; font-size:.8rem; letter-spacing:.1em; padding:.4rem 1rem; border:1px solid var(--gold); border-radius:20px; margin-bottom:2rem; }
+  .status.open { color:#9ef0a8; border-color:#4caf6a; }
+  .status.closed { color:#f09e9e; border-color:#af4c4c; }
+  .hero-actions { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .rating { margin-top:2rem; color:var(--light); font-size:1.05rem; }
+
+  /* Bande de plats */
+  .plates { display:flex; justify-content:center; gap:1.2rem; flex-wrap:wrap; margin:3rem auto 0; }
+  .plate { width:92px; height:92px; border-radius:50%; border:1px solid var(--dark); display:flex; align-items:center; justify-content:center; font-size:2.6rem; background:radial-gradient(circle,rgba(212,175,55,.15),rgba(6,20,13,.6)); box-shadow:0 0 18px rgba(212,175,55,.2); transition:.4s; }
+  .plate:hover { transform:translateY(-8px) scale(1.08); border-color:var(--gold); box-shadow:0 0 30px rgba(212,175,55,.5); }
+
+  /* Sections */
+  section { max-width:1100px; margin:auto; padding:4.5rem 1.5rem; }
+  h2 { font-family:'Cinzel',serif; color:var(--gold); text-align:center; font-size:2rem; margin-bottom:.5rem; }
+  .subtitle { text-align:center; color:var(--light); margin-bottom:3rem; font-style:italic; }
+  .divider { width:80px; height:1px; background:var(--gold); margin:0 auto 2.5rem; box-shadow:0 0 8px var(--gold); }
+
+  /* Menu */
+  .menu-tabs { display:flex; justify-content:center; gap:.6rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+  .tab { font-family:'Cinzel',serif; background:none; border:1px solid var(--dark); color:var(--light); padding:.5rem 1rem; cursor:pointer; font-size:.8rem; letter-spacing:.08em; transition:.3s; }
+  .tab .ti { margin-right:.35rem; }
+  .tab:hover, .tab.active { border-color:var(--gold); color:var(--gold); background:rgba(212,175,55,.08); }
+  .menu-group { display:none; animation:fade .6s ease; }
+  .menu-group.active { display:block; }
+  @keyframes fade { from{opacity:0; transform:translateY(15px);} to{opacity:1; transform:none;} }
+  .menu-group h3 { font-family:'Cinzel',serif; color:var(--light); margin:1.5rem 0 .8rem; font-size:1.1rem; border-bottom:1px solid var(--dark); padding-bottom:.4rem; }
+  .menu-group h3 small { font-size:.8rem; color:#bfb49a; font-family:'Cormorant Garamond',serif; }
+  .item { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 1rem; border-bottom:1px dotted rgba(138,109,31,.6); transition:.3s; }
+  .item:hover { transform:translateX(8px); background:rgba(212,175,55,.05); }
+  .item-left { display:flex; align-items:center; gap:1rem; }
+  .ic { width:52px; height:52px; flex-shrink:0; border-radius:50%; border:1px solid var(--dark); display:flex; align-items:center; justify-content:center; font-size:1.7rem; background:rgba(6,20,13,.6); }
+  .item-name { font-size:1.15rem; }
+  .item small { display:block; color:#bfb49a; font-size:.9rem; }
+  .price { font-family:'Cinzel',serif; color:var(--light); white-space:nowrap; transition:.3s; }
+  .item:hover .price { text-shadow:0 0 10px rgba(243,217,139,.8); color:var(--gold); }
+  .note { text-align:center; margin-top:2rem; color:#bfb49a; font-size:.95rem; }
+
+  /* Cartes */
+  .card { border:1px solid var(--dark); padding:2rem 1.5rem; text-align:center; transition:.4s; background:rgba(6,20,13,.4); }
+
+  /* Avis */
+  .review { border-left:2px solid var(--gold); padding:1rem 1.5rem; margin-bottom:1.5rem; background:rgba(6,20,13,.4); }
+  .review p { font-style:italic; }
+  .review .stars { color:var(--gold); letter-spacing:.2em; font-style:normal; }
+
+  /* Horaires */
+  .hours { max-width:460px; margin:auto; }
+  .hours div { display:flex; justify-content:space-between; padding:.6rem 0; border-bottom:1px solid var(--dark); }
+
+  /* Contact */
+  .contact-info p { font-size:1.2rem; margin:.6rem 0; text-align:center; }
+  .map { width:100%; height:300px; border:1px solid var(--dark); margin-top:2rem; filter:grayscale(.4) brightness(.85); }
+
+  footer { text-align:center; padding:2.5rem 1.5rem; border-top:1px solid var(--dark); color:#bfb49a; font-size:.95rem; }
+  footer strong { font-family:'Cinzel',serif; color:var(--gold); letter-spacing:.1em; }
+
   .reveal { opacity:0; transform:translateY(30px); transition:.8s ease; }
   .reveal.visible { opacity:1; transform:none; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .reveal { opacity:1; transform:none; } }
+
+  @media (max-width:640px) { nav a { margin-left:.8rem; font-size:.75rem; } .nav-inner { justify-content:center; } .plate { width:72px; height:72px; font-size:2rem; } }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .reveal { opacity:1; transform:none; } html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
 
-<nav>
-  <a data-page="accueil" class="active">Accueil</a>
-  <a data-page="menu">Menu</a>
-  <a data-page="apropos">À propos</a>
-  <a data-page="contact">Contact</a>
-</nav>
+<header>
+  <div class="nav-inner">
+    <a href="#accueil" class="brand">KS CONSTANTINE</a>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#avis">Avis</a>
+      <a href="#horaires">Horaires</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-<section id="accueil" class="page active">
+<div class="hero" id="accueil">
   <div class="logo">KS</div>
   <h1>KS Constantine</h1>
-  <p style="text-align:center; margin-top:1.5rem;" class="reveal">Restauration rapide de luxe au cœur de Constantine. Repas sur place et vente à emporter.</p>
-  <p style="text-align:center; color:var(--light);" class="reveal">★ 4.4 / 5 · 83 avis · Ouvert jusqu'à 22h30</p>
-</section>
+  <p class="tagline">Restauration rapide de luxe au cœur de Constantine. Burgers, sandwiches, rolls et frites d'exception.</p>
+  <div class="status" id="status">Vérification...</div>
+  <div class="hero-actions">
+    <a href="#menu" class="btn solid">Découvrir la carte</a>
+    <a href="tel:+213552465272" class="btn">Commander par téléphone</a>
+  </div>
+  <p class="rating">★★★★☆ 4.4 / 5 · 83 avis</p>
+  <div class="plates">
+    <div class="plate">🍔</div>
+    <div class="plate">🍟</div>
+    <div class="plate">🌯</div>
+    <div class="plate">🍗</div>
+    <div class="plate">🥤</div>
+  </div>
+</div>
 
-<section id="menu" class="page">
+<section id="menu">
   <h2>Notre Carte</h2>
-  <div class="reveal">
-    <h3 style="font-family:'Cinzel',serif; color:var(--light); margin:1rem 0;">Entrées</h3>
-    <div class="card row"><span>César</span><span class="price">500 DA</span></div>
-    <div class="card row"><span>Chicken Cheese (Burger M)</span><span class="price">350 DA</span></div>
-    <div class="card row"><span>Frites Simples</span><span class="price">200 DA</span></div>
+  <p class="subtitle">Des saveurs généreuses, préparées avec soin</p>
+  <div class="divider"></div>
+
+  <div class="menu-tabs">
+    <button class="tab active" data-target="g-entrees"><span class="ti">🥗</span>Entrées</button>
+    <button class="tab" data-target="g-rolls"><span class="ti">🌯</span>Rolls</button>
+    <button class="tab" data-target="g-sandwich"><span class="ti">🥪</span>Sandwiches</button>
+    <button class="tab" data-target="g-burgers"><span class="ti">🍔</span>Burgers</button>
+    <button class="tab" data-target="g-signature"><span class="ti">🧀</span>Signature</button>
+    <button class="tab" data-target="g-frites"><span class="ti">🍟</span>Frites & Poutine</button>
+    <button class="tab" data-target="g-tenders"><span class="ti">🍗</span>Tenders</button>
+    <button class="tab" data-target="g-boissons"><span class="ti">🥤</span>Boissons</button>
   </div>
-  <div class="locked">
-    <h3 style="font-family:'Cinzel',serif; color:var(--light); margin:1rem 0;">Burgers & Sandwiches</h3>
-    <div class="card row"><span>Américain M / L</span><span class="price">400 / 600 DA</span></div>
-    <div class="card row"><span>Burger Signature Juicy</span><span class="price">1200 DA</span></div>
-    <div class="card row"><span>Frite Poutine Le KS</span><span class="price">750 DA</span></div>
+
+  <div class="menu-group active" id="g-entrees">
+    <h3>Entrées</h3>
+    <div class="item"><div class="item-left"><div class="ic">🥗</div><span class="item-name">César</span></div><span class="price">500 DA</span></div>
   </div>
-  <p class="lock-note">Le reste de la carte est disponible dans la version complète.</p>
+
+  <div class="menu-group" id="g-rolls">
+    <h3>Rolls <small>Frite · Sauce aïoli · Sauce fromagère · Tortilla</small></h3>
+    <div class="item"><div class="item-left"><div class="ic">🌯</div><span class="item-name">Chicken</span></div><span class="price">450 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🌯</div><span class="item-name">Crispy</span></div><span class="price">500 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🌶️</div><span class="item-name">Mexicain Poulet</span></div><span class="price">450 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🌯</div><span class="item-name">Mixte</span></div><span class="price">550 DA</span></div>
+  </div>
+
+  <div class="menu-group" id="g-sandwich">
+    <h3>Sandwiches</h3>
+    <div class="item"><div class="item-left"><div class="ic">🥪</div><span class="item-name">Chicken</span></div><span class="price">450 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🥪</div><span class="item-name">Viande Hachée</span></div><span class="price">500 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🌶️</div><span class="item-name">Mexicain Piquant</span></div><span class="price">450 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🥪</div><span class="item-name">Canadien</span></div><span class="price">550 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🥪</div><span class="item-name">Crispy</span></div><span class="price">550 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍄</div><span class="item-name">Mushroom</span></div><span class="price">550 DA</span></div>
+  </div>
+
+  <div class="menu-group" id="g-burgers">
+    <h3>Burgers <small>M = Moyen · L = Large</small></h3>
+    <div class="item"><div class="item-left"><div class="ic">🍔</div><span class="item-name">Américain<small>M / L</small></span></div><span class="price">400 / 600 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍔</div><span class="item-name">Chicken Cheese<small>M / L</small></span></div><span class="price">350 / 450 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍔</div><span class="item-name">Algérien<small>M / L</small></span></div><span class="price">500 / 700 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍔</div><span class="item-name">Canadien<small>M / L</small></span></div><span class="price">550 / 750 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍔</div><span class="item-name">Parisian<small>M / L</small></span></div><span class="price">550 / 750 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍔</div><span class="item-name">Crispy Burger</span></div><span class="price">550 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍔</div><span class="item-name">Burger Le KS</span></div><span class="price">750 DA</span></div>
+  </div>
+
+  <div class="menu-group" id="g-signature">
+    <h3>Burger Signature</h3>
+    <div class="item"><div class="item-left"><div class="ic">🧀</div><span class="item-name">Le KS 04 Fromages</span></div><span class="price">1 000 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍔</div><span class="item-name">Juicy Burger</span></div><span class="price">1 200 DA</span></div>
+    <h3>Suppléments</h3>
+    <div class="item"><div class="item-left"><div class="ic">🧀</div><span class="item-name">03 Fromages</span></div><span class="price">250 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🥚</div><span class="item-name">Œuf</span></div><span class="price">50 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🧀</div><span class="item-name">Fromage Cheddar / Gruyère</span></div><span class="price">150 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍄</div><span class="item-name">Champignons frais</span></div><span class="price">150 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🧅</div><span class="item-name">Oignons caramélisés</span></div><span class="price">50 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🥒</div><span class="item-name">Cornichons</span></div><span class="price">50 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🫕</div><span class="item-name">Sauce fromagère</span></div><span class="price">100 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍗</div><span class="item-name">Poulet fumé</span></div><span class="price">150 DA</span></div>
+  </div>
+
+  <div class="menu-group" id="g-frites">
+    <h3>Frites</h3>
+    <div class="item"><div class="item-left"><div class="ic">🍟</div><span class="item-name">Simples</span></div><span class="price">200 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍟</div><span class="item-name">Épicées</span></div><span class="price">250 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🧀</div><span class="item-name">Sauce fromagère</span></div><span class="price">300 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🌶️</div><span class="item-name">Épicées sauce fromagère</span></div><span class="price">300 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍟</div><span class="item-name">Crispy</span></div><span class="price">400 DA</span></div>
+    <h3>Frite Poutine</h3>
+    <div class="item"><div class="item-left"><div class="ic">🍗</div><span class="item-name">Poulet</span></div><span class="price">650 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🥩</div><span class="item-name">Viande Hachée</span></div><span class="price">650 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍗</div><span class="item-name">Poulet Pané</span></div><span class="price">700 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">👑</div><span class="item-name">Le KS</span></div><span class="price">750 DA</span></div>
+  </div>
+
+  <div class="menu-group" id="g-tenders">
+    <h3>Tenders Combo</h3>
+    <div class="item"><div class="item-left"><div class="ic">🍗</div><span class="item-name">Combo 01<small>2 tenders + frite</small></span></div><span class="price">450 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🍗</div><span class="item-name">Combo 02<small>4 tenders + frite</small></span></div><span class="price">700 DA</span></div>
+  </div>
+
+  <div class="menu-group" id="g-boissons">
+    <h3>Boissons</h3>
+    <div class="item"><div class="item-left"><div class="ic">💧</div><span class="item-name">Eau 0.5 L</span></div><span class="price">30 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">💧</div><span class="item-name">Eau 1.5 L</span></div><span class="price">50 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🥫</div><span class="item-name">Canette</span></div><span class="price">100 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🧃</div><span class="item-name">Jus de fruits</span></div><span class="price">100 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🥤</div><span class="item-name">Bouteille 1 L</span></div><span class="price">150 DA</span></div>
+    <div class="item"><div class="item-left"><div class="ic">🥤</div><span class="item-name">Schweppes</span></div><span class="price">200 DA</span></div>
+  </div>
+
+  <p class="note">Prix entre 1 et 1 000 DA par personne · Prix en dinars algériens</p>
 </section>
 
-<section id="apropos" class="page">
-  <h2>À propos</h2>
-  <p class="reveal">KS Constantine, une adresse de restauration rapide raffinée au 38 Boulevard Pasteur, Constantine. Prix entre 1 et 1 000 DA par personne.</p>
+<section id="avis">
+  <h2>Ce que disent nos clients</h2>
+  <p class="subtitle">4.4 / 5 sur la base de 83 avis</p>
+  <div class="divider"></div>
+  <div class="review reveal"><p class="stars">★★★★★</p><p>"Burgers généreux et frites croustillantes. Le meilleur de Constantine pour la restauration rapide."</p></div>
+  <div class="review reveal"><p class="stars">★★★★☆</p><p>"Service rapide, ambiance soignée et des portions bien servies."</p></div>
 </section>
 
-<section id="contact" class="page">
-  <h2>Contact</h2>
-  <p class="reveal">📍 38 Boulevard Pasteur, Constantine</p>
-  <p class="reveal">📞 0552 46 52 72</p>
-  <p class="reveal">🕒 Ouvert jusqu'à 22h30</p>
-  <div class="locked"><p>Formulaire de réservation</p></div>
+<section id="horaires">
+  <h2>Horaires</h2>
+  <p class="subtitle">Nous vous attendons chaque jour</p>
+  <div class="divider"></div>
+  <div class="hours reveal">
+    <div><span>Tous les jours</span><span>Jusqu'à 22h30</span></div>
+    <div><span>Repas sur place</span><span>Disponible</span></div>
+    <div><span>Vente à emporter</span><span>Disponible</span></div>
+  </div>
 </section>
 
-<div class="preview-bar">NOUVELLE VERSION DE PRÉSENTATION · VERSION COMPLÈTE DISPONIBLE SUR DEMANDE</div>
+<section id="contact">
+  <h2>Nous trouver</h2>
+  <p class="subtitle">Venez goûter nos spécialités</p>
+  <div class="divider"></div>
+  <div class="contact-info">
+    <p class="reveal">📍 38 Boulevard Pasteur, Constantine</p>
+    <p class="reveal">📞 <a href="tel:+213552465272" style="color:var(--gold); text-decoration:none;">0552 46 52 72</a></p>
+    <p class="reveal" style="margin-top:2rem;"><a href="tel:+213552465272" class="btn solid">Appeler pour commander</a></p>
+  </div>
+  <iframe class="map" loading="lazy" title="Carte" src="https://www.google.com/maps?q=38+Boulevard+Pasteur+Constantine&output=embed"></iframe>
+</section>
+
+<footer>
+  <strong>KS CONSTANTINE</strong><br>
+  Restauration rapide · Repas sur place & vente à emporter<br>
+  38 Boulevard Pasteur, Constantine · 0552 46 52 72
+</footer>
 
 <script>
-  const pages = document.querySelectorAll('.page');
-  const links = document.querySelectorAll('nav a');
+  // Statut ouvert / fermé selon l'heure locale (fermeture à 22h30)
+  (function () {
+    const el = document.getElementById('status');
+    const now = new Date();
+    const minutes = now.getHours() * 60 + now.getMinutes();
+    if (minutes < 22 * 60 + 30) {
+      el.textContent = '● Ouvert maintenant';
+      el.classList.add('open');
+    } else {
+      el.textContent = '● Fermé · Ouvre demain';
+      el.classList.add('closed');
+    }
+  })();
 
-  function showPage(id) {
-    pages.forEach(p => p.classList.toggle('active', p.id === id));
-    links.forEach(a => a.classList.toggle('active', a.dataset.page === id));
-    history.replaceState(null, '', '#' + id);
-    window.scrollTo(0, 0);
-  }
+  // Onglets du menu
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-group').forEach(g => g.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
 
-  links.forEach(a => a.addEventListener('click', () => showPage(a.dataset.page)));
-
-  const initial = location.hash.replace('#', '');
-  if (initial && document.getElementById(initial)) showPage(initial);
-
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce && 'IntersectionObserver' in window) {
+  // Apparition au défilement
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: .15 });
@@ -118,4 +297,3 @@
 </script>
 </body>
 </html>
-
